@@ -14,6 +14,10 @@
   <link rel="stylesheet" type="text/css" href="/static/css/materialdesignicons.min.css" />
   <link rel="stylesheet" type="text/css" href="/static/js/highlight/styles/agate.css" />
   <link rel="stylesheet" type="text/css" href="/static/css/style.min.css" />
+  <script type="text/javascript" src="/static/js/jquery.min.js"></script>
+  <script type="text/javascript" src="/static/js/jquery.nicescroll.min.js"></script>
+  <script type="text/javascript" src="/static/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="/static/js/main.min.js"></script>
 </head>
 
 <body>
@@ -31,24 +35,30 @@
 
         <div id="navigation" class="collapse navbar-collapse flex-column">
           <div class="profile-section pt-3 pt-lg-0">
-            <div class="lyear-sentence mb-3">输入你想收集的地址， 获取你想看的内容吧</div>
+            <div class="lyear-sentence mb-3">
+              {% if current_user.is_authenticated %}
+              欢迎 {{ '管理员' if current_user.is_admin else '用户' }} {{ current_user.username }}!   <a href="/logout" class="text-light">退出登录</a>
+              {% endif %}</div>
             <hr>
           </div>
+          {% if current_user.is_admin %}
           <div class="my-2 my-md-3" style="display: flex;width: -webkit-fill-available;">
-            <input type="email" id="semail" name="semail1" class="form-control mr-md-1" placeholder="输入url 例如：weibo.com"
-              onchange="changeKeyString(value)" />
-            <button class="my-2 my-md-1" style="flex: none;" onclick="updateCrawl()">开始</button>
+            <button class="my-2 my-md-1 btn-outline-dark" style="flex: none;" onclick="javascript: window.location.href='/user_list'">用户管理</button>
+          </div>
+          {% endif %}
+          <div class="my-2 my-md-3" style="display: flex;width: -webkit-fill-available;">
+            <button class="my-2 my-md-1 btn-outline-dark" style="flex: none;" onclick="updateCrawl()">启动爬虫</button>
           </div>
           <div class="my-2 my-md-3" style="display: flex;width: -webkit-fill-available;">
             <input type="email" id="semail" name="semail1" class="form-control mr-md-1" placeholder="搜索关键词"
               onchange="changeKeyString(value)" />
             <button class="my-2 my-md-1" style="flex: none;" onclick="searchKeyWords()">开始 </button>
           </div>
-          <div class="my-2 my-md-3" style="display: flex;width: -webkit-fill-available;">
+          <!-- <div class="my-2 my-md-3" style="display: flex;width: -webkit-fill-available;">
             <input type="email" id="semail" name="semail1" class="form-control mr-md-1" placeholder="屏蔽关键词"
               onchange="changeKeyString(value)" />
             <button class="my-2 my-md-1" style="flex: none;" onclick="searchNoKeyWords()">开始 </button>
-          </div>
+          </div> -->
 
           <div>
             {% for word in words %}
@@ -135,10 +145,7 @@
       <!-- end container -->
     </section>
   </div>
-  <script type="text/javascript" src="/static/js/jquery.min.js"></script>
-  <script type="text/javascript" src="/static/js/jquery.nicescroll.min.js"></script>
-  <script type="text/javascript" src="/static/js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="/static/js/main.min.js"></script>
+
 </body>
 
 </html>
